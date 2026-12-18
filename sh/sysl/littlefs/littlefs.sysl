@@ -400,19 +400,19 @@ private terminated(path: string, into: []u8) -> Result[*u8, Error]
 // The four functions littlefs calls, one instantiation per device type. Each finds its device through
 // the configuration's `context`.
 
-private read_block[D: BlockDevice](config: *c.Config, block: u32, offset: u32, buffer: *u8, size: u32) -> i32
+private read_block[D: BlockDevice](config: *const c.Config, block: u32, offset: u32, buffer: *u8, size: u32) -> i32
     var dev: *D = ptr_cast(config.context)
     status(dev.read(block, offset, buffer[0..<usize(size)]))
 
-private prog_block[D: BlockDevice](config: *c.Config, block: u32, offset: u32, buffer: *u8, size: u32) -> i32
+private prog_block[D: BlockDevice](config: *const c.Config, block: u32, offset: u32, buffer: *const u8, size: u32) -> i32
     var dev: *D = ptr_cast(config.context)
     status(dev.prog(block, offset, buffer[0..<usize(size)]))
 
-private erase_block[D: BlockDevice](config: *c.Config, block: u32) -> i32
+private erase_block[D: BlockDevice](config: *const c.Config, block: u32) -> i32
     var dev: *D = ptr_cast(config.context)
     status(dev.erase(block))
 
-private sync_device[D: BlockDevice](config: *c.Config) -> i32
+private sync_device[D: BlockDevice](config: *const c.Config) -> i32
     var dev: *D = ptr_cast(config.context)
     status(dev.sync())
 

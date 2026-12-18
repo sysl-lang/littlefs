@@ -87,10 +87,10 @@ struct Dir
 // device: `context` holds the device's address.
 struct Config
     context: *u8
-    read: *extern(*Config, u32, u32, *u8, u32) -> i32
-    prog: *extern(*Config, u32, u32, *u8, u32) -> i32
-    erase: *extern(*Config, u32) -> i32
-    sync: *extern(*Config) -> i32
+    read: *extern(*const Config, u32, u32, *u8, u32) -> i32
+    prog: *extern(*const Config, u32, u32, *const u8, u32) -> i32
+    erase: *extern(*const Config, u32) -> i32
+    sync: *extern(*const Config) -> i32
     read_size: u32
     prog_size: u32
     block_size: u32
@@ -174,8 +174,8 @@ c const
 @assert(DIR_ALIGN <= 8, "'lfs_dir_t' wants a stronger alignment than an array of u64 gives")
 
 // The filesystem.
-extern "lfs_format" format(lfs: *Lfs, config: *Config) -> int
-extern "lfs_mount" mount(lfs: *Lfs, config: *Config) -> int
+extern "lfs_format" format(lfs: *Lfs, config: *const Config) -> int
+extern "lfs_mount" mount(lfs: *Lfs, config: *const Config) -> int
 extern "lfs_unmount" unmount(lfs: *Lfs) -> int
 extern "lfs_fs_stat" fs_stat(lfs: *Lfs, info: *FsInfo) -> int
 extern "lfs_fs_size" fs_size(lfs: *Lfs) -> i32
@@ -183,28 +183,28 @@ extern "lfs_fs_gc" fs_gc(lfs: *Lfs) -> int
 extern "lfs_fs_grow" fs_grow(lfs: *Lfs, block_count: u32) -> int
 
 // Entries by path.
-extern "lfs_remove" remove(lfs: *Lfs, path: *u8) -> int
-extern "lfs_rename" rename(lfs: *Lfs, old_path: *u8, new_path: *u8) -> int
-extern "lfs_stat" stat(lfs: *Lfs, path: *u8, info: *Info) -> int
-extern "lfs_mkdir" mkdir(lfs: *Lfs, path: *u8) -> int
-extern "lfs_getattr" getattr(lfs: *Lfs, path: *u8, kind: u8, buffer: *u8, size: u32) -> i32
-extern "lfs_setattr" setattr(lfs: *Lfs, path: *u8, kind: u8, buffer: *u8, size: u32) -> int
-extern "lfs_removeattr" removeattr(lfs: *Lfs, path: *u8, kind: u8) -> int
+extern "lfs_remove" remove(lfs: *Lfs, path: *const u8) -> int
+extern "lfs_rename" rename(lfs: *Lfs, old_path: *const u8, new_path: *const u8) -> int
+extern "lfs_stat" stat(lfs: *Lfs, path: *const u8, info: *Info) -> int
+extern "lfs_mkdir" mkdir(lfs: *Lfs, path: *const u8) -> int
+extern "lfs_getattr" getattr(lfs: *Lfs, path: *const u8, kind: u8, buffer: *u8, size: u32) -> i32
+extern "lfs_setattr" setattr(lfs: *Lfs, path: *const u8, kind: u8, buffer: *const u8, size: u32) -> int
+extern "lfs_removeattr" removeattr(lfs: *Lfs, path: *const u8, kind: u8) -> int
 
 // Files.
-extern "lfs_file_opencfg" file_opencfg(lfs: *Lfs, file: *File, path: *u8, flags: int,
-                                         config: *FileConfig) -> int
+extern "lfs_file_opencfg" file_opencfg(lfs: *Lfs, file: *File, path: *const u8, flags: int,
+                                         config: *const FileConfig) -> int
 extern "lfs_file_close" file_close(lfs: *Lfs, file: *File) -> int
 extern "lfs_file_sync" file_sync(lfs: *Lfs, file: *File) -> int
 extern "lfs_file_read" file_read(lfs: *Lfs, file: *File, buffer: *u8, size: u32) -> i32
-extern "lfs_file_write" file_write(lfs: *Lfs, file: *File, buffer: *u8, size: u32) -> i32
+extern "lfs_file_write" file_write(lfs: *Lfs, file: *File, buffer: *const u8, size: u32) -> i32
 extern "lfs_file_seek" file_seek(lfs: *Lfs, file: *File, off: i32, whence: int) -> i32
 extern "lfs_file_truncate" file_truncate(lfs: *Lfs, file: *File, size: u32) -> int
 extern "lfs_file_tell" file_tell(lfs: *Lfs, file: *File) -> i32
 extern "lfs_file_size" file_size(lfs: *Lfs, file: *File) -> i32
 
 // Directories.
-extern "lfs_dir_open" dir_open(lfs: *Lfs, dir: *Dir, path: *u8) -> int
+extern "lfs_dir_open" dir_open(lfs: *Lfs, dir: *Dir, path: *const u8) -> int
 extern "lfs_dir_close" dir_close(lfs: *Lfs, dir: *Dir) -> int
 extern "lfs_dir_read" dir_read(lfs: *Lfs, dir: *Dir, info: *Info) -> int
 extern "lfs_dir_rewind" dir_rewind(lfs: *Lfs, dir: *Dir) -> int
